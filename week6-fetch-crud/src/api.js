@@ -11,7 +11,6 @@ export const api = {
     const params = new URLSearchParams({
       userId: userId,
     });
-
     return request(`/posts?${params}`);
   },
 

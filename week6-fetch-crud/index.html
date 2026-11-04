@@ -4,23 +4,108 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CRUD Posts Manager with JSONPlaceholder</title>
+    <title>PostSpace | Posts Manager</title>
   </head>
 
-  <body class="bg-gray-100 min-h-screen">
-    <main class="max-w-5xl mx-auto p-6">
-      <h1 class="text-3xl font-bold text-gray-800 mb-6">
-        Posts Manager
-      </h1>
+  <body class="bg-[#F7F6FC] min-h-screen text-[#293B2B]">
 
-      <p id="posts-status" class="text-gray-600 mb-4">
+    <main class="max-w-6xl mx-auto px-4 py-8 md:px-8">
+
+      <!-- Header -->
+      <header class="flex items-center justify-between mb-10 bg-[#d3d0e3] w-full bg:p-6 ">
+        <div class="flex items-center gap-3">
+          <div class="bg-[#252344] text-white p-3 rounded-xl">
+            <span class="font-bold text-xl">P</span>
+          </div>
+
+          <h1 class="text-2xl font-bold">
+            PostSpace
+          </h1>
+        </div>
+        <span class="text-sm text-[#3F6948] font-semibold">
+          JSONPlaceholder API
+        </span>
+      </header>
+
+      <!-- Hero section -->
+      <section class="bg-[#252344] text-white rounded-2xl p-6 md:p-10 mb-10">
+        <p class="text-[#D9C49A] uppercase tracking-widest text-sm font-semibold mb-3">
+          Your content dashboard
+        </p>
+
+        <h2 class="text-3xl md:text-4xl font-bold mb-3">
+          Manage your posts.
+        </h2>
+
+        <p class="text-gray-200 max-w-xl leading-relaxed">
+          Create, explore and organize your content in one place.
+          Keep your ideas clear and your posts organized.
+        </p>
+      </section>
+
+      <!-- Posts heading and filter -->
+      <section class="mb-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+
+          <div>
+            <h2 class="text-2xl font-bold mb-2">
+              Explore posts
+            </h2>
+
+            <p class="text-[#687665]">
+              Browse posts or filter them by author.
+            </p>
+          </div>
+
+          <!-- User filter -->
+          <div class="w-full md:w-72">
+            <label
+              for="user-filter"
+              class="block text-sm font-semibold mb-2"
+            >
+              Filter by user
+            </label>
+
+            <select
+              id="user-filter"
+              class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-[#66816A] focus:border-[#66816A]"
+            >
+              <option value="all">All Posts</option>
+              <option value="1">Leanne Graham</option>
+              <option value="2">Ervin Howell</option>
+              <option value="3">Clementine Bauch</option>
+              <option value="4">Patricia Lebsack</option>
+              <option value="5">Chelsey Dietrich</option>
+              <option value="6">Mrs. Dennis Schulist</option>
+              <option value="7">Kurtis Weissnat</option>
+              <option value="8">Nicholas Runolfsdottir V</option>
+              <option value="9">Glenna Reichert</option>
+              <option value="10">Clementina DuBuque</option>
+            </select>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Loading, error and empty messages -->
+      <p
+        id="posts-status"
+        class="text-[#687665] text-center py-4"
+      >
         Loading posts...
       </p>
 
+      <!-- Posts container -->
       <section
         id="posts-list"
-        class="grid grid-cols-1 md:grid-cols-2 gap-5"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
       ></section>
+
+      <!-- Footer -->
+      <footer class="text-center text-sm text-[#687665] mt-12 py-6 border-t border-gray-200">
+        <p>PostSpace · Built with JavaScript, Tailwind CSS and JSONPlaceholder.</p>
+      </footer>
+
     </main>
 
     <script type="module" src="/src/main.js"></script>
