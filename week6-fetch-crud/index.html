@@ -89,6 +89,71 @@
 
         </div>
       </section>
+      
+      <!-- Create a new post -->
+      <section class="bg-white border border-[#EAE7F2] rounded-2xl p-6 mb-6 shadow-sm">
+
+        <!-- Form heading -->
+        <div class="mb-5">
+          <h2 class="text-xl font-bold text-[#252344]">
+            Create a New Post
+          </h2>
+
+          <p class="text-sm text-[#77738E] mt-1">
+            Share your thoughts by creating a new post.
+          </p>
+        </div>
+
+        <!-- Create post form -->
+        <form id="create-post-form" class="space-y-4">
+
+          <!-- Post title -->
+          <div>
+            <label
+              for="post-title"
+              class="block text-sm font-semibold text-[#252344] mb-2"
+            >
+              Post Title
+            </label>
+
+            <input
+              type="text"
+              id="post-title"
+              placeholder="Enter your post title..."
+              required
+              class="w-full border border-[#EAE7F2] rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-[#A99BEA]"
+            />
+          </div>
+
+          <!-- Post content -->
+          <div>
+            <label
+              for="post-body"
+              class="block text-sm font-semibold text-[#252344] mb-2"
+            >
+              Post Content
+            </label>
+
+            <textarea
+              id="post-body"
+              rows="3"
+              placeholder="Write your post here..."
+              required
+              class="w-full border border-[#EAE7F2] rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-[#A99BEA] resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Submit button -->
+          <button
+            type="submit"
+            class="bg-[#252344] text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#6255A5] transition"
+          >
+            Create Post
+          </button>
+
+        </form>
+      </section>
+
 
       <!-- Loading, error and empty messages -->
       <p
