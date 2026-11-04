@@ -42,6 +42,23 @@ function renderPosts() {
   <p class="text-sm text-[#77738E] leading-7 line-clamp-4">
     ${post.body}
   </p>
+ 
+<div class="mt-5 flex  justify-between items-center gap-3">
+  <button
+    class="edit-post-btn bg-[#EEEAFE] text-[#6255A5] px-4 py-2 rounded-lg font-semibold text-sm hover:bg-[#A99BEA] hover:text-white transition"
+    data-id="${post.id}"
+  >
+    Edit
+  </button>
+
+  <button
+    class="delete-post-btn bg-[#FCE8EE] text-[#B83255] px-4 py-2 rounded-lg font-semibold text-sm hover:bg-[#B83255] hover:text-white transition"
+    data-id="${post.id}"
+  >
+    Delete
+  </button>
+</div>
+
 `;
     // Add the card to the posts container.
     postsList.appendChild(card);
@@ -136,3 +153,89 @@ createPostForm.addEventListener("submit", async (event) => {
     console.error("Error creating post:", error);
   }
 });
+
+
+// 6. Edit a post title.
+postsList.addEventListener("click", async (event) => {
+  // Find the Edit button that was clicked.
+  const editButton = event.target.closest(".edit-post-btn");
+
+  // Stop if the click was not on an Edit button.
+  if (!editButton) return;
+
+  // Get the selected post.
+  const postId = Number(editButton.dataset.id);
+  const post = posts.find((item) => item.id === postId);
+
+  // Check whether the post exists.
+  if (!post) {
+    postsStatus.textContent = "Post not found.";
+    return;
+  }
+
+  // Ask for the new title.
+  const newTitle = prompt("Enter the new post title:", post.title);
+
+  // Stop if the user cancels or enters an empty title.
+  if (newTitle === null || !newTitle.trim()) return;
+
+  try {
+    postsStatus.textContent = "Updating post...";
+
+    // Send PATCH request.
+    const updatedPost = await api.updatePost(postId, newTitle.trim());
+
+    // Update the selected post in our array.
+    posts = posts.map((item) =>
+      item.id === postId
+        ? { ...item, title: updatedPost.title }
+        : item
+    );
+
+    // Display the updated posts.
+    renderPosts();
+    postsStatus.textContent = "Post title updated successfully!";
+  } catch (error) {
+    postsStatus.textContent = "Failed to update post.";
+    console.error("Edit error:", error);
+  }
+});
+
+
+// 7. Delete a post.
+postsList.addEventListener("click", async (event) => {
+  // Find the Delete button that was clicked.
+  const deleteButton = event.target.closest(".delete-post-btn");
+
+  // Stop if the click was not on a Delete button.
+  if (!deleteButton) return;
+
+  // Get the selected post ID.
+  const postId = Number(deleteButton.dataset.id);
+
+  // Ask the user to confirm deletion.
+  const confirmed = confirm("Are you sure you want to delete this post?");
+
+  // Stop if the user cancels.
+  if (!confirmed) return;
+
+  try {
+    postsStatus.textContent = "Deleting post...";
+
+    // Send the DELETE request to the API.
+    await api.deletePost(postId);
+
+    // Remove the deleted post from our local array.
+    posts = posts.filter((post) => post.id !== postId);
+
+    // Display the remaining posts.
+    renderPosts();
+
+    postsStatus.textContent = "Post deleted successfully!";
+  } catch (error) {
+    postsStatus.textContent = "Failed to delete post. Please try again.";
+    console.error("Error deleting post:", error);
+  }
+});
+
+
