@@ -43,8 +43,6 @@ async function loadPosts() {
       postsStatus.textContent = "No posts found.";
       return;
     }
-
-    // Display the posts.
     renderPosts();
 
     // Clear the loading message.
